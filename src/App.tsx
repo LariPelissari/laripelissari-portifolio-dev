@@ -1,7 +1,7 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import {
   ArrowUpRight, BarChart3, BookOpen, Bot, Check, ChevronDown, Code2, Database,
-  Github, Globe, GraduationCap, Home, Linkedin, Mail, Menu, MessageCircle, Paintbrush, Swords, Utensils, X, ZoomIn,
+  Github, Globe, GraduationCap, Home, Linkedin, Mail, Menu, MessageCircle, Paintbrush, ShoppingBag, Swords, Utensils, X, ZoomIn,
   type LucideIcon,
 } from 'lucide-react'
 import RuneRain from './RuneRain'
@@ -31,6 +31,7 @@ const CONFIG = {
     livraria: { image: '/projetos/livraria.webp', demo: '', code: '' },
     sushi: { image: '/projetos/sushi.webp', demo: '', code: '' },
     lua: { image: '/projetos/lua-pinturinhas.webp', demo: '', code: '' },
+    syntaxwear: { image: '/projetos/syntaxwear.webp', demo: 'https://laripelissari.github.io/ecommerce-syntaxwear/', code: 'https://github.com/LariPelissari/ecommerce-syntaxwear' },
     imoveis: { image: '', demo: '', code: '' },
   },
 }
@@ -104,6 +105,13 @@ const PROJECTS: Project[] = [
     challenge: 'Apresentar os trabalhos de um cliente de forma organizada, transmitindo confiança a quem procura o serviço.',
     delivery: 'Portfólio online responsivo que reúne os trabalhos realizados e facilita o contato direto via WhatsApp.',
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'UI/UX Design', 'Conversão'],
+  },
+  {
+    id: 'syntaxwear', icon: ShoppingBag, category: 'Web & Negócios (Tonari)',
+    title: 'SyntaxWear — Vitrine de E-commerce de Tênis',
+    challenge: 'Criar a vitrine de uma loja de tênis com identidade moderna, que apresente o lançamento em destaque e leve o visitante ao catálogo.',
+    delivery: 'Front-end responsivo de e-commerce com menu de navegação, produto em destaque (Krypton One), seleção por estilo (Casual, Esporte, Moderno e Futurista), newsletter e rodapé, publicado no GitHub Pages.',
+    stack: ['HTML5', 'CSS3', 'Design Responsivo', 'SVG', 'GitHub Pages'],
   },
   {
     id: 'imoveis', icon: Home, category: 'IA & Dados',
