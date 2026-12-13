@@ -32,7 +32,7 @@ const CONFIG = {
     sushi: { image: '/projetos/sushi.webp', demo: '', code: '' },
     lua: { image: '/projetos/lua-pinturinhas.webp', demo: '', code: '' },
     syntaxwear: { image: '/projetos/syntaxwear.webp', demo: 'https://laripelissari.github.io/ecommerce-syntaxwear/', code: 'https://github.com/LariPelissari/ecommerce-syntaxwear' },
-    imoveis: { image: '', demo: '', code: '' },
+    imoveis: { image: '/projetos/imoveis.webp', demo: '', code: '' },
   },
 }
 
