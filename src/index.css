@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #11141A;
+  --color-surface: #181D26;
+  --color-line: #2A303C;
+  --color-brass: #C5A467;
+  --color-gold: #E6B85C;
+  --color-accent: #2CE6D6;
+  --color-online: #4ADE80;
+  --color-terracotta: #DD8A63;
+  --color-ink: #F4EFE6;
+  --color-muted: #A3A8B3;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --font-display: "Space Grotesk Variable", var(--font-sans);
+  --font-epic: "Cinzel Variable", Georgia, serif;
+}
+
+@layer base {
+  html { overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: 5rem; color-scheme: dark; }
+  body { @apply bg-bg font-sans text-muted antialiased; }
+  h1, h2, h3, h4 { @apply text-ink; text-wrap: balance; }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+  button { cursor: pointer; }
+}
+
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 border px-5 py-2.5 text-sm font-semibold transition;
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .card { @apply relative border border-brass/30 bg-surface transition duration-300; }
+  .card-hover { @apply hover:-translate-y-1 hover:border-accent/60 hover:shadow-[0_10px_34px_-16px_rgba(44,230,214,0.55)]; }
+  .btn-primary { @apply btn border-accent bg-accent/10 text-accent shadow-[0_0_18px_-6px_var(--color-accent)] hover:bg-accent hover:text-bg; }
+  .btn-gold { @apply btn border-brass/60 bg-brass/10 text-ink hover:border-gold hover:text-gold; }
+  .tag { @apply border border-line bg-bg px-2 py-1 font-mono text-xs text-ink/80; }
+}
+
+/* textura de papel antigo */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* baralho de projetos */
+.deck > li + li { margin-top: 32vh; }
+@media (prefers-reduced-motion: no-preference) {
+  .deck > li { position: sticky; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .deck > li + li { margin-top: 1.5rem; }
+}
+
+/* entradas suaves ao rolar */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    transition:
+      opacity 1.4s ease var(--d, 0s),
+      transform 1.6s cubic-bezier(.22, .8, .25, 1) var(--d, 0s),
+      translate .3s, border-color .3s, box-shadow .3s;
+  }
+  [data-reveal]:not([data-shown], :focus-within) { opacity: 0; }
+  [data-reveal="up"]:not([data-shown], :focus-within) { transform: translateY(70px); }
+  [data-reveal="left"]:not([data-shown], :focus-within) { transform: translateX(-90px) rotate(-3deg); }
+  [data-reveal="right"]:not([data-shown], :focus-within) { transform: translateX(90px) rotate(3deg); }
+  [data-reveal="zoom"]:not([data-shown], :focus-within) { transform: scale(.88); }
+  [data-reveal="grow"]:not([data-shown]) { transform: scaleX(.2); }
+}
+
+@keyframes fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.fade-up { animation: fade-up .4s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
