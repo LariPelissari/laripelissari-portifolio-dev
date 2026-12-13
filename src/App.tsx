@@ -26,11 +26,11 @@ const CONFIG = {
   //   code:  link do repositório (https://...). Vazio = abre o seu perfil no GitHub
   projects: {
     concursos: { image: '', demo: '', code: '' },
-    freemind: { image: '', demo: '', code: '' },
+    freemind: { image: '/projetos/freemind.webp', demo: '', code: '' },
     rag: { image: '', demo: '', code: '' },
-    livraria: { image: '', demo: '', code: '' },
-    sushi: { image: '', demo: '', code: '' },
-    amendoim: { image: '', demo: '', code: '' },
+    livraria: { image: '/projetos/livraria.webp', demo: '', code: '' },
+    sushi: { image: '/projetos/sushi.webp', demo: '', code: '' },
+    lua: { image: '/projetos/lua-pinturinhas.webp', demo: '', code: '' },
     imoveis: { image: '', demo: '', code: '' },
   },
 }
@@ -99,8 +99,8 @@ const PROJECTS: Project[] = [
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'UI/UX Design', 'Conversão'],
   },
   {
-    id: 'amendoim', icon: Paintbrush, category: 'Web & Negócios (Tonari)',
-    title: 'Amendoim Pinturas — Portfólio de Trabalhos',
+    id: 'lua', icon: Paintbrush, category: 'Web & Negócios (Tonari)',
+    title: 'Lua.Pinturinhas — Portfólio de Pintura Facial',
     challenge: 'Apresentar os trabalhos de um cliente de forma organizada, transmitindo confiança a quem procura o serviço.',
     delivery: 'Portfólio online responsivo que reúne os trabalhos realizados e facilita o contato direto via WhatsApp.',
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'UI/UX Design', 'Conversão'],
@@ -397,9 +397,9 @@ function Preview({ project }: { project: Project }) {
   const { image } = CONFIG.projects[project.id]
   const Icon = project.icon
   return (
-    <div className="preview m-3 mb-0 overflow-hidden border border-brass/30 bg-bg md:mb-3 md:mr-0">
+    <div className="preview m-3 mb-0 overflow-hidden md:self-center border border-brass/30 bg-bg md:mb-3 md:mr-0">
       {image ? (
-        <img src={image} alt={`Prévia do projeto ${project.title}`} loading="lazy" className="h-28 w-full object-cover sm:h-48 md:h-full" />
+        <img src={image} alt={`Prévia do projeto ${project.title}`} loading="lazy" className="h-28 w-full object-cover object-top sm:h-48 md:h-auto" />
       ) : (
         <div aria-hidden className="relative grid h-28 place-items-center overflow-hidden sm:h-48 md:h-full">
           <svg viewBox="0 0 200 110" className="absolute inset-0 size-full text-brass opacity-30" fill="none" stroke="currentColor">
