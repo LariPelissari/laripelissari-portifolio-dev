@@ -31,7 +31,7 @@ const CONFIG = {
     livraria: { image: '/projetos/livraria.webp', demo: '', code: '' },
     sushi: { image: '/projetos/sushi.webp', demo: '', code: '' },
     lua: { image: '/projetos/lua-pinturinhas.webp', demo: '', code: '' },
-    imoveis: { image: '', demo: '', code: '' },
+    imoveis: { image: '', demo: 'https://sistema-precificacao-imobiliaria-ia.vercel.app/', code: 'https://github.com/LariPelissari/sistema-precificacao-imobiliaria-ia' },
   },
 }
 
@@ -109,8 +109,8 @@ const PROJECTS: Project[] = [
     id: 'imoveis', icon: Home, category: 'IA & Dados',
     title: 'Sistema de Precificação Imobiliária com IA',
     challenge: 'Estimar valores de imóveis com base em múltiplas variáveis estruturais e de localização.',
-    delivery: 'Pipeline completo de pré-processamento, treinamento preditivo e interface web interativa para simulação em tempo real.',
-    stack: ['Python', 'Pandas', 'Scikit-learn', 'Machine Learning', 'Streamlit'],
+    delivery: 'Pipeline de pré-processamento e treinamento de um modelo de regressão, com site interativo que mostra a planta do imóvel, a faixa de preço e o que mais pesa no valor.',
+    stack: ['Python', 'Pandas', 'Scikit-learn', 'Machine Learning', 'JavaScript'],
   },
 ]
 
