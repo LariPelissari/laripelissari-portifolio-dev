@@ -1,7 +1,7 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import {
   ArrowUpRight, BarChart3, BookOpen, Bot, Check, ChevronDown, Code2, Database,
-  Github, Globe, GraduationCap, Home, Linkedin, Mail, Menu, MessageCircle, Paintbrush, Swords, Utensils, X,
+  Github, Globe, GraduationCap, Home, Linkedin, Mail, Menu, MessageCircle, Paintbrush, Swords, Utensils, X, ZoomIn,
   type LucideIcon,
 } from 'lucide-react'
 import RuneRain from './RuneRain'
@@ -393,15 +393,20 @@ function About() {
   )
 }
 
-function Preview({ project }: { project: Project }) {
+function Preview({ project, onZoom }: { project: Project; onZoom: () => void }) {
   const { image } = CONFIG.projects[project.id]
   const Icon = project.icon
   return (
-    <div className="preview m-3 mb-0 overflow-hidden md:self-center border border-brass/30 bg-bg md:mb-3 md:mr-0">
+    <div className="preview m-3 mb-0 overflow-hidden border border-brass/30 bg-bg md:mb-3 md:mr-0 md:self-center">
       {image ? (
-        <img src={image} alt={`Prévia do projeto ${project.title}`} loading="lazy" className="h-28 w-full object-cover object-top sm:h-48 md:h-auto" />
+        <button type="button" onClick={onZoom} aria-label={`Ampliar a prévia de ${project.title}`} className="group relative block w-full cursor-zoom-in">
+          <img src={image} alt={`Prévia do projeto ${project.title}`} loading="lazy" className="h-auto w-full" />
+          <span aria-hidden className="absolute bottom-2 right-2 flex items-center gap-1.5 border border-brass/50 bg-bg/85 px-2 py-1 font-mono text-[11px] text-ink transition group-hover:border-accent group-hover:text-accent">
+            <ZoomIn className="size-3.5" /> Ampliar
+          </span>
+        </button>
       ) : (
-        <div aria-hidden className="relative grid h-28 place-items-center overflow-hidden sm:h-48 md:h-full">
+        <div aria-hidden className="relative grid h-28 place-items-center overflow-hidden sm:h-48 md:aspect-[1400/620] md:h-auto">
           <svg viewBox="0 0 200 110" className="absolute inset-0 size-full text-brass opacity-30" fill="none" stroke="currentColor">
             <circle cx="100" cy="55" r="34" /><circle cx="100" cy="55" r="48" strokeDasharray="2 5" />
             <path d="M100 3 152 55 100 107 48 55ZM0 55h48M152 55h48" />
@@ -410,6 +415,20 @@ function Preview({ project }: { project: Project }) {
         </div>
       )}
     </div>
+  )
+}
+
+function ImageModal({ project, onClose }: { project: Project; onClose: () => void }) {
+  const open = (el: HTMLDialogElement | null) => { if (el && !el.open) el.showModal() }
+  useEffect(() => {
+    document.body.style.overflow = 'hidden'
+    return () => { document.body.style.overflow = '' }
+  }, [])
+  return (
+    <dialog ref={open} onClose={onClose} onClick={(e) => e.target === e.currentTarget && onClose()} aria-label={`Prévia ampliada: ${project.title}`} className="m-auto max-h-[94dvh] w-[min(96vw,1400px)] border border-brass/50 bg-surface p-2 backdrop:bg-black/85">
+      <button type="button" onClick={onClose} aria-label="Fechar" className="absolute right-3 top-3 grid size-11 place-items-center border border-brass/50 bg-bg/90 text-ink hover:text-accent"><X aria-hidden /></button>
+      <img src={CONFIG.projects[project.id].image} alt={`Prévia ampliada do projeto ${project.title}`} className="mx-auto max-h-[calc(94dvh-1rem)] w-auto max-w-full object-contain" />
+    </dialog>
   )
 }
 
@@ -440,6 +459,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
 function Projects() {
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>('Todos')
   const [selected, setSelected] = useState<Project | null>(null)
+  const [zoomed, setZoomed] = useState<Project | null>(null)
   const visible = PROJECTS.filter((p) => filter === 'Todos' || p.category === filter)
   const deck = useDeck(filter)
 
@@ -456,16 +476,16 @@ function Projects() {
         ))}
       </div>
       <p className="sr-only" aria-live="polite">{visible.length} projetos exibidos</p>
-      <ol key={filter} ref={deck} className="deck mx-auto max-w-5xl">
+      <ol key={filter} ref={deck} className="deck mx-auto max-w-6xl">
         {visible.map((p) => {
           const { demo, code } = CONFIG.projects[p.id]
           const view = <>Ver Projeto <ArrowUpRight className="size-4" aria-hidden /></>
           return (
             <li key={p.id}>
-            <article className="card grid origin-top shadow-[0_-12px_30px_-14px_rgba(0,0,0,0.8)] !transition-[border-color] hover:border-accent/60 md:min-h-[30rem] md:grid-cols-[2fr_3fr]">
+            <article className="card grid origin-top shadow-[0_-12px_30px_-14px_rgba(0,0,0,0.8)] !transition-[border-color] hover:border-accent/60 md:grid-cols-[1.9fr_1fr]">
               <Corners />
-              <Preview project={p} />
-              <div className="flex flex-col p-5 md:p-8">
+              <Preview project={p} onZoom={() => setZoomed(p)} />
+              <div className="flex flex-col p-5 md:p-6">
                 <span className={`self-start border px-2.5 py-1 font-mono text-[11px] ${p.category === 'IA & Dados' ? 'border-accent/40 text-accent' : 'border-gold/50 text-gold'}`}>{p.category}</span>
                 <h3 className="mt-3 font-display text-lg font-semibold leading-snug md:text-2xl">{p.title}</h3>
                 <p className="mt-4 text-sm leading-relaxed"><strong className="font-semibold text-ink">Desafio: </strong>{p.challenge}</p>
@@ -486,6 +506,7 @@ function Projects() {
         })}
       </ol>
       {selected && <ProjectModal project={selected} onClose={() => setSelected(null)} />}
+      {zoomed && <ImageModal project={zoomed} onClose={() => setZoomed(null)} />}
     </Section>
   )
 }
