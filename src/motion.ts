@@ -37,7 +37,7 @@ export function useDeck(key: string) {
     const STEP = 10 // quanto cada card coberto aparece acima do seguinte
     const SHOWN = 3 // quantos cards cobertos ficam visíveis
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const pin = items.map((_, i) => TOP + Math.min(i, SHOWN) * STEP)
+    const pin = items.map(() => TOP + SHOWN * STEP) // todos grudam no mesmo ponto
     const depth = items.map(() => 0)
     let enabled = false
     let frame = 0
@@ -60,15 +60,11 @@ export function useDeck(key: string) {
       enabled = false
       if (motion.matches || n < 2) return
       height = Math.max(...cards.map((card) => card.offsetHeight))
-      const stack = Math.min(n - 1, SHOWN) * STEP
-      if (height + TOP + stack + 16 > window.innerHeight) return // não cabe: lista comum
+      if (height + pin[0] + 16 > window.innerHeight) return // não cabe: lista comum
       enabled = true
       list.classList.add('deck-on')
       cards.forEach((card) => { card.style.minHeight = `${height}px` })
-      items.forEach((li, i) => {
-        li.style.top = `${pin[i]}px`
-        li.style.marginBottom = `${(Math.min(n - 1, SHOWN) - Math.min(i, SHOWN)) * STEP}px`
-      })
+      items.forEach((li, i) => { li.style.top = `${pin[i]}px` })
       schedule()
     }
 
@@ -91,7 +87,9 @@ export function useDeck(key: string) {
         const gap = above - depth[i]
         depth[i] += gap * ease
         if (Math.abs(gap) > 0.002) moving = true
-        cards[i].style.transform = depth[i] > 0.001 ? `scale(${1 - Math.min(depth[i] * 0.035, 0.1)})` : ''
+        // o card coberto sobe um pouco e encolhe, deixando só a borda dos últimos à mostra
+        const d = depth[i]
+        cards[i].style.transform = d > 0.001 ? `translateY(${-Math.min(d, SHOWN) * STEP}px) scale(${1 - Math.min(d * 0.035, 0.1)})` : ''
         cards[i].style.setProperty('--dim', String(Math.min(depth[i] * 0.22, 0.6)))
         above += cover[i]
       }
