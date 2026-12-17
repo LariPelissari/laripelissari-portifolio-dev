@@ -50,12 +50,18 @@ body::before {
 }
 
 /* baralho de projetos */
-.deck > li + li { margin-top: 32vh; }
-@media (prefers-reduced-motion: no-preference) {
-  .deck > li { position: sticky; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .deck > li + li { margin-top: 1.5rem; }
+.deck > li + li { margin-top: 1.5rem; }
+.deck.deck-on > li { position: sticky; }
+.deck.deck-on > li + li { margin-top: 26vh; }
+.deck.deck-on article { will-change: transform; }
+.deck article::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: #0b0e13;
+  opacity: var(--dim, 0);
+  pointer-events: none;
 }
 
 /* entradas suaves ao rolar */

@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react'
 
-const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /** Anima todo elemento com data-reveal quando ele entra na tela (e rearma quando sai por baixo). */
 export function useReveal() {
@@ -21,82 +20,117 @@ export function useReveal() {
 }
 
 /**
- * Baralho: cada item da lista gruda no topo e o seguinte sobe por cima dele.
- * Os cards cobertos encolhem e escurecem aos poucos.
+ * Baralho: os cards têm a mesma altura e grudam quase no mesmo ponto; cada novo card sobe por cima
+ * do anterior, que encolhe e escurece devagar. Se a tela for baixa demais para um card inteiro,
+ * ou o movimento reduzido estiver ligado, a lista fica comum.
  */
 export function useDeck(key: string) {
   const ref = useRef<HTMLOListElement>(null)
 
   useEffect(() => {
     const list = ref.current
-    if (!list || reduced()) return
+    if (!list) return
     const items = Array.from(list.children) as HTMLElement[]
     const cards = items.map((li) => li.firstElementChild as HTMLElement)
+    const n = items.length
+    const TOP = 80 // abaixo da barra de navegação
+    const STEP = 10 // quanto cada card coberto aparece acima do seguinte
+    const SHOWN = 3 // quantos cards cobertos ficam visíveis
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const pin = items.map((_, i) => TOP + Math.min(i, SHOWN) * STEP)
     const depth = items.map(() => 0)
-    const STEP = 14
-    let tops: number[] = []
+    let enabled = false
     let frame = 0
+    let last = 0
+    let height = 0
+
+    const reset = () => {
+      cards.forEach((card) => {
+        card.style.minHeight = ''
+        card.style.transform = ''
+        card.style.removeProperty('--dim')
+      })
+      items.forEach((li) => { li.style.top = ''; li.style.marginBottom = '' })
+      list.classList.remove('deck-on')
+      depth.fill(0)
+    }
 
     const layout = () => {
+      reset()
+      enabled = false
+      if (motion.matches || n < 2) return
+      height = Math.max(...cards.map((card) => card.offsetHeight))
+      const stack = Math.min(n - 1, SHOWN) * STEP
+      if (height + TOP + stack + 16 > window.innerHeight) return // não cabe: lista comum
+      enabled = true
+      list.classList.add('deck-on')
+      cards.forEach((card) => { card.style.minHeight = `${height}px` })
       items.forEach((li, i) => {
-        li.style.marginBottom = `${(items.length - 1 - i) * STEP}px`
+        li.style.top = `${pin[i]}px`
+        li.style.marginBottom = `${(Math.min(n - 1, SHOWN) - Math.min(i, SHOWN)) * STEP}px`
       })
-      // card mais alto que a tela gruda só depois de mostrar o final
-      tops = items.map((li, i) => Math.min(88 + i * STEP, window.innerHeight - li.offsetHeight - 12))
-      items.forEach((li, i) => { li.style.top = `${tops[i]}px` })
       schedule()
     }
 
-    const update = () => {
+    const update = (time: number) => {
       frame = 0
-      const rects = items.map((li) => li.getBoundingClientRect())
+      if (!enabled) return
+      const dt = last ? Math.min((time - last) / 1000, 0.05) : 0.016
+      last = time
+      const ease = 1 - Math.exp(-dt / 0.14) // aproximação gradual, igual em qualquer taxa de quadros
       // quanto cada card já cobriu o anterior (0 a 1)
-      const cover = rects.map((rect, i) => {
+      const cover = items.map((li, i) => {
         if (i === 0) return 0
-        const travel = rects[i - 1].height + STEP
-        return Math.min(Math.max((tops[i - 1] + travel - rect.top) / travel, 0), 1)
+        const from = pin[i - 1] + height // tocando a base do card anterior
+        const to = pin[i] // encaixado
+        return Math.min(Math.max((from - li.getBoundingClientRect().top) / (from - to), 0), 1)
       })
       let moving = false
       let above = 0
-      for (let i = items.length - 1; i >= 0; i--) {
+      for (let i = n - 1; i >= 0; i--) {
         const gap = above - depth[i]
-        depth[i] += gap * 0.09 // aproximação gradual = movimento suave
+        depth[i] += gap * ease
         if (Math.abs(gap) > 0.002) moving = true
-        cards[i].style.transform = `scale(${1 - Math.min(depth[i] * 0.04, 0.2)})`
-        cards[i].style.filter = depth[i] > 0.01 ? `brightness(${1 - Math.min(depth[i] * 0.22, 0.55)})` : ''
+        cards[i].style.transform = depth[i] > 0.001 ? `scale(${1 - Math.min(depth[i] * 0.035, 0.1)})` : ''
+        cards[i].style.setProperty('--dim', String(Math.min(depth[i] * 0.22, 0.6)))
         above += cover[i]
       }
       if (moving) schedule()
+      else last = 0
     }
 
     function schedule() { frame ||= requestAnimationFrame(update) }
 
-    // navegação por teclado: traz o card focado para a frente
+    // navegação por teclado: leva o card focado até a posição de destaque
     const onFocus = (event: FocusEvent) => {
       const target = event.target as HTMLElement
-      if (!target.matches(':focus-visible')) return
+      if (!enabled || !target.matches(':focus-visible')) return
       const index = items.findIndex((li) => li.contains(target))
       if (index < 0) return
+      const gap = parseFloat(getComputedStyle(items[1]).marginTop)
       let y = list.getBoundingClientRect().top + window.scrollY
-      for (let i = 0; i < index; i++) {
-        const next = getComputedStyle(items[i + 1])
-        y += items[i].offsetHeight + parseFloat(next.marginTop) + parseFloat(items[i].style.marginBottom)
-      }
-      window.scrollTo({ top: y - tops[index] })
+      for (let k = 0; k < index; k++) y += items[k].offsetHeight + Math.max(parseFloat(items[k].style.marginBottom || '0'), gap) // margens verticais se fundem
+      window.scrollTo({ top: y - pin[index] })
     }
 
-    const resizer = new ResizeObserver(layout)
-    items.forEach((li) => resizer.observe(li))
+    let timer = 0
+    const relayout = () => { clearTimeout(timer); timer = window.setTimeout(layout, 120) }
+
     layout()
+    document.fonts?.ready.then(layout)
     window.addEventListener('scroll', schedule, { passive: true })
-    window.addEventListener('resize', layout)
+    window.addEventListener('resize', relayout)
+    list.addEventListener('load', relayout, true) // imagens carregando mudam a altura
     list.addEventListener('focusin', onFocus)
+    motion.addEventListener('change', layout)
     return () => {
       cancelAnimationFrame(frame)
-      resizer.disconnect()
+      clearTimeout(timer)
       window.removeEventListener('scroll', schedule)
-      window.removeEventListener('resize', layout)
+      window.removeEventListener('resize', relayout)
+      list.removeEventListener('load', relayout, true)
       list.removeEventListener('focusin', onFocus)
+      motion.removeEventListener('change', layout)
     }
   }, [key])
 

@@ -490,17 +490,17 @@ function Projects() {
           const view = <>Ver Projeto <ArrowUpRight className="size-4" aria-hidden /></>
           return (
             <li key={p.id}>
-            <article className="card grid origin-top shadow-[0_-12px_30px_-14px_rgba(0,0,0,0.8)] !transition-[border-color] hover:border-accent/60 md:grid-cols-[1.9fr_1fr]">
+            <article className="card grid origin-top shadow-[0_-12px_30px_-14px_rgba(0,0,0,0.8)] !transition-[border-color] hover:border-accent/60 md:grid-cols-[1.6fr_1fr]">
               <Corners />
               <Preview project={p} onZoom={() => setZoomed(p)} />
-              <div className="flex flex-col p-5 md:p-6">
+              <div className="flex flex-col p-5 md:px-6 md:py-5">
                 <span className={`self-start border px-2.5 py-1 font-mono text-[11px] ${p.category === 'IA & Dados' ? 'border-accent/40 text-accent' : 'border-gold/50 text-gold'}`}>{p.category}</span>
-                <h3 className="mt-3 font-display text-lg font-semibold leading-snug md:text-2xl">{p.title}</h3>
-                <p className="mt-4 text-sm leading-relaxed"><strong className="font-semibold text-ink">Desafio: </strong>{p.challenge}</p>
-                <p className="mt-3 text-sm leading-relaxed"><strong className="font-semibold text-ink">Entrega: </strong>{p.delivery}</p>
-                <div className="mt-auto pt-5">
+                <h3 className="mt-3 font-display text-lg font-semibold leading-snug md:text-xl">{p.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed md:text-[13px] md:leading-[1.55]"><strong className="font-semibold text-ink">Desafio: </strong>{p.challenge}</p>
+                <p className="mt-2 text-sm leading-relaxed md:text-[13px] md:leading-[1.55]"><strong className="font-semibold text-ink">Entrega: </strong>{p.delivery}</p>
+                <div className="mt-auto pt-4">
                   <ul className="flex flex-wrap gap-1.5">{p.stack.map((s) => <li key={s} className="tag">{s}</li>)}</ul>
-                  <div className="mt-5 flex flex-wrap gap-2">
+                  <div className="mt-4 flex flex-wrap gap-2">
                     {demo
                       ? <a href={demo} {...external} className="btn-primary flex-1 whitespace-nowrap !px-3">{view}</a>
                       : <button type="button" onClick={() => setSelected(p)} className="btn-primary flex-1 whitespace-nowrap !px-3">{view}</button>}
