@@ -111,14 +111,14 @@ const PROJECTS: Project[] = [
     title: 'SyntaxWear — Vitrine de E-commerce de Tênis',
     challenge: 'Criar a vitrine de uma loja de tênis com identidade moderna, que apresente o lançamento em destaque e leve o visitante ao catálogo.',
     delivery: 'Front-end responsivo de e-commerce com menu de navegação, produto em destaque (Krypton One), seleção por estilo (Casual, Esporte, Moderno e Futurista), newsletter e rodapé, publicado no GitHub Pages.',
-    stack: ['HTML5', 'CSS3', 'Design Responsivo', 'SVG', 'GitHub Pages'],
+    stack: ['HTML5', 'CSS3', 'Design Responsivo', 'SVG'],
   },
   {
     id: 'imoveis', icon: Home, category: 'IA & Dados',
     title: 'Sistema de Precificação Imobiliária com IA',
     challenge: 'Estimar valores de imóveis com base em múltiplas variáveis estruturais e de localização.',
     delivery: 'Pipeline completo de pré-processamento, treinamento preditivo e interface web interativa para simulação em tempo real.',
-    stack: ['Python', 'Pandas', 'Scikit-learn', 'Machine Learning', 'Streamlit'],
+    stack: ['Python', 'Pandas', 'Scikit-learn', 'Machine Learning', 'TensorFlow'],
   },
 ]
 
@@ -275,7 +275,7 @@ function Navbar() {
         <a href="#inicio" className="flex shrink-0 items-center gap-3">
           <Emblem />
           <span className="flex flex-col leading-tight">
-            <span className="font-epic font-semibold text-ink">Larissa Pelissari</span>
+            <span className="font-epic font-semibold text-ink">Lari Pelissari</span>
             <span className="mt-0.5 font-mono text-[10px] text-gold">Tonari — Sempre ao seu lado</span>
           </span>
         </a>
@@ -354,10 +354,10 @@ function Hero() {
             <span className="whitespace-nowrap text-online">[ ● SISTEMA ATIVO ]</span> Disponível para projetos & oportunidades em Tech
           </p>
           <h1 data-reveal="left" style={delay(1)} className="mt-6 font-display text-[2rem] font-bold leading-[1.12] tracking-tight min-[375px]:text-4xl sm:text-5xl">
-            Engenharia de Dados, IA e Desenvolvimento Web aplicados a problemas reais.
+            Dados, IA e desenvolvimento web para resolver problemas reais
           </h1>
           <p data-reveal="left" style={delay(2)} className="mt-6 max-w-xl text-lg leading-relaxed">
-            Sou Larissa Barbosa Pelissari, AI Builder e desenvolvedora. Uno mais de uma década de experiência em operação e atendimento com tecnologia de ponta para construir aplicações inteligentes, pipelines de dados e sites de alta conversão.
+            Sou a Larissa, desenvolvedora FullStack, AI Builder e Engenheira de dados. Trago mais de uma década de experiência em gestão de processos direto para o código — criando sites estratégicos, pipelines de dados e aplicações inteligentes que realmente facilitam o dia a dia.
           </p>
           <div data-reveal="up" style={delay(3)} className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a href="#projetos" className="btn-primary">Explorar Projetos <ArrowUpRight className="size-4" aria-hidden /></a>
@@ -376,15 +376,15 @@ function About() {
     <Section id="sobre">
       <div className="grid items-center gap-10 md:grid-cols-[1fr_280px] lg:grid-cols-[1fr_320px] lg:gap-16">
         <div>
-          <SectionHeader marker="01. SOBRE_MIM" title="Tecnologia com visão prática de operação" />
+          <SectionHeader marker="01. SOBRE_MIM" title="Código bom é o que resolve a vida de verdade." />
           <p data-reveal="up" style={delay(1)} className="-mt-4 max-w-2xl leading-relaxed sm:text-lg">
-            Antes de escrever uma linha de código, entendo onde a operação perde tempo ou deixa de converter. Com formação em Análise e Desenvolvimento de Sistemas, pós-graduação concluída em Inteligência Artificial & Machine Learning e especialização em andamento em Engenharia de Dados, construo desde aplicações web completas até sistemas inteligentes guiados por dados.
+            Sempre achei que tecnologia existe para destravar o dia a dia — como numa boa ficção científica. Depois de 13 anos otimizando processos, levo essa experiência para o código criando aplicações, dados e soluções com IA. Fora do terminal, sou da turma do Nintendinho, do telescópio e de Star Trek — e trabalho sempre com a Tonari ao meu lado.
           </p>
         </div>
         <figure data-reveal="right" className="card mx-auto w-full max-w-xs p-3 md:max-w-none">
           <Corners />
           <img src={CONFIG.photo} alt="Larissa Pelissari sorrindo, abraçada à Tonari, sua cachorra de pelagem alaranjada" width={1000} height={1000} loading="lazy" className="aspect-square w-full object-cover" />
-          <figcaption className="pt-3 text-center font-mono text-xs">Larissa e Tonari · Limeira, SP</figcaption>
+          <figcaption className="pt-3 text-center font-mono text-xs">Tonari e Lari · Limeira, SP</figcaption>
         </figure>
       </div>
       <ol className="mt-12 grid gap-4 md:grid-cols-3">
