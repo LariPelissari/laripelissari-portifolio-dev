@@ -34,10 +34,10 @@ export function useDeck(key: string) {
     const cards = items.map((li) => li.firstElementChild as HTMLElement)
     const n = items.length
     const TOP = 80 // abaixo da barra de navegação
-    const STEP = 10 // quanto cada card coberto aparece acima do seguinte
+    let STEP = 10 // quanto cada card coberto aparece acima do seguinte
     const SHOWN = 3 // quantos cards cobertos ficam visíveis
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const pin = items.map(() => TOP + SHOWN * STEP) // todos grudam no mesmo ponto
+    let pin = items.map(() => TOP + SHOWN * STEP) // todos grudam no mesmo ponto
     const depth = items.map(() => 0)
     let enabled = false
     let frame = 0
@@ -58,6 +58,8 @@ export function useDeck(key: string) {
     const layout = () => {
       reset()
       enabled = false
+      STEP = window.innerWidth < 768 ? 7 : 10 // pilha mais baixa no celular
+      pin = items.map(() => TOP + SHOWN * STEP)
       if (motion.matches || n < 2) return
       height = Math.max(...cards.map((card) => card.offsetHeight))
       if (height + pin[0] + 16 > window.innerHeight) return // não cabe: lista comum
