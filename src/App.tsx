@@ -123,18 +123,22 @@ const PROJECTS: Project[] = [
 ]
 
 const PROCESS = [
-  ['Diagnóstico & Estratégia', 'Mapeamento real do fluxo de trabalho ou requisito técnico antes da construção.'],
-  ['Engenharia & Performance', 'Interfaces rápidas, responsivas e arquiteturas de dados limpas, seguras e escaláveis.'],
-  ['Transparência & Entrega Ágil', 'Comunicação direta, sem ruídos, do protótipo à publicação.'],
+  ['Entender antes de codar', 'Escuto como a sua rotina funciona hoje para não criar uma solução bonita que não resolve o seu problema.'],
+  ['Código limpo e rápido', 'Sites que carregam rápido, funcionam bem no celular e sistemas organizados para crescer sem dor de cabeça.'],
+  ['Sem enrolação', 'Conversa direta, do primeiro rascunho até colocar no ar — sem aquele "tecniquês" que ninguém entende.'],
 ]
 
 const SERVICES: [LucideIcon, string, string][] = [
-  [Globe, 'Sites & Landing Pages de Alta Conversão', 'Páginas estratégicas para empresas, clínicas e profissionais liberais transmitirem autoridade e converterem visitantes.'],
-  [Bot, 'Automação, Chatbots & IA Aplicada', 'Assistentes inteligentes, integrações com LLMs/RAG e organização de fluxos de atendimento.'],
-  [Database, 'Engenharia de Dados & Desenvolvimento Full Stack', 'Pipelines ETL, SQL, Python, aplicações web em React e bancos de dados estruturados.'],
+  [Globe, 'Sites & Landing Pages', 'Páginas feitas sob medida para empresas, clínicas e profissionais mostrarem seu trabalho com personalidade e atraírem mais clientes pelo Google e WhatsApp.'],
+  [Bot, 'Automação & IA no dia a dia', 'Chatbots, integrações com LLMs/RAG e fluxos inteligentes para responder rápido e organizar o atendimento sem parecer robótico.'],
+  [Database, 'Dados & Full Stack', 'Pipelines ETL, SQL, Python, aplicações web em React e bancos de dados bem estruturados para tirar ideias do papel e colocar em produção.'],
 ]
 
-const TIMELINE = ['Conversa inicial e diagnóstico', 'Escopo, arquitetura e protótipo', 'Desenvolvimento ágil e entrega']
+const TIMELINE = [
+  ['Um café (virtual) e um diagnóstico', 'Me conta qual é a sua dor ou ideia e vamos entender o que faz mais sentido.'],
+  ['Desenho da solução', 'Alinhamos o escopo, o visual e como tudo vai funcionar antes de começar a construir.'],
+  ['Mão na massa e entrega', 'Vou te mostrando a evolução de perto até deixar tudo rodando redondo e pronto para uso.'],
+]
 
 const STACK: [LucideIcon, string, string[]][] = [
   [BarChart3, 'Dados & IA', ['Python', 'SQL', 'Pandas', 'NumPy', 'Scikit-learn', 'LangChain', 'FAISS', 'TensorFlow/Keras', 'R']],
@@ -143,18 +147,17 @@ const STACK: [LucideIcon, string, string[]][] = [
 ]
 
 const EDUCATION = [
-  { course: 'Pós-graduação em Engenharia de Dados', school: 'Faculdade Anhanguera', status: 'Conclusão prevista: 06/2027', done: false },
-  { course: 'Pós-graduação em Inteligência Artificial e Machine Learning', school: 'Faculdade Anhanguera', status: 'Concluído: 07/2026', done: true },
-  { course: 'Tecnólogo em Análise e Desenvolvimento de Sistemas', school: 'Gran Faculdade', status: 'Concluído: 08/2025', done: true },
+  { course: 'Pós-graduação em Engenharia de Dados', school: 'Faculdade Anhanguera', status: 'Cursando (previsão: 06/2027)', done: false },
+  { course: 'Pós-graduação em Inteligência Artificial e Machine Learning', school: 'Faculdade Anhanguera', status: 'Concluído em 07/2026', done: true },
+  { course: 'Tecnólogo em Análise e Desenvolvimento de Sistemas', school: 'Gran Faculdade', status: 'Concluído em 08/2025', done: true },
   { course: 'Formação Full Stack JavaScript', school: 'DevQuest', status: 'Em andamento', done: false },
 ]
 
-// Revise as respostas para que reflitam suas condições reais
 const FAQ = [
-  ['Qual o prazo de entrega de um site ou sistema?', 'Depende do escopo. Uma landing page costuma ser bem mais rápida que um sistema com login, banco de dados ou integrações. Depois da conversa inicial, você recebe o escopo com o prazo estimado antes de o desenvolvimento começar.'],
-  ['Os projetos funcionam bem no celular?', 'Sim. As interfaces são pensadas primeiro para o celular e depois adaptadas para tablet e computador.'],
-  ['Você ajuda com domínio e hospedagem?', 'Sim. Oriento na escolha e no registro do domínio, faço a configuração e publico o projeto. Eventuais custos de domínio e hospedagem são informados com antecedência.'],
-  ['Como funciona o orçamento e pagamento?', 'O orçamento é feito sob medida, a partir do que o projeto precisa. Valores, etapas e forma de pagamento são combinados e registrados antes do início.'],
+  ['Qual o prazo de entrega de um site ou sistema?', 'Depende do tamanho da ideia! Uma landing page ou site institucional mais enxuto costuma ficar pronto em 1 a 2 semanas. Já sistemas sob medida ou automações com IA variam conforme a complexidade — mas a gente combina o cronograma certinho logo no início.'],
+  ['Os projetos funcionam bem no celular?', 'Com certeza. Hoje quase todo mundo acessa pelo celular primeiro, então tudo o que eu construo já nasce responsivo, leve e fácil de navegar em qualquer tela.'],
+  ['Você ajuda com domínio e hospedagem?', 'Sim! Se você ainda não tem domínio (o endereço do site) ou não sabe onde hospedar, eu te oriento e ajudo a configurar tudo sem dor de cabeça para você só se preocupar com o seu negócio.'],
+  ['Como funciona o orçamento e pagamento?', 'Depois da nossa conversa inicial, eu te mando uma proposta clara com o que vai ser entregue e o valor fechado — sem surpresas. O pagamento costuma ser dividido (parte na aprovação para começarmos e parte na entrega).'],
 ]
 
 /* ============================================================================
@@ -522,17 +525,17 @@ function Projects() {
 function Comparison() {
   const columns = [
     {
-      title: 'Sem estrutura digital', Icon: X, box: 'border-terracotta/50', heading: '!text-terracotta', color: 'text-terracotta',
-      items: ['Site desatualizado ou inexistente que não passa credibilidade.', 'Atendimento manual repetitivo no WhatsApp que consome horas da equipe.', 'Dados espalhados em planilhas soltas sem visão clara dos resultados.'],
+      title: 'Quando falta estrutura digital', Icon: X, box: 'border-terracotta/50', heading: '!text-terracotta', color: 'text-terracotta',
+      items: ['Não ter site (ou ter um bem antigo) e perder clientes que pesquisam no Google.', 'Responder as mesmas perguntas o dia inteiro no WhatsApp, perdendo horas da equipe.', 'Informações espalhadas em um monte de planilhas sem saber o que está dando resultado.'],
     },
     {
       title: 'Com a Tonari ao seu lado', Icon: Check, box: 'border-accent/60 shadow-[0_0_40px_-18px_var(--color-accent)]', heading: '!text-accent', color: 'text-accent',
-      items: ['Presença digital profissional que gera autoridade e capta clientes.', 'Fluxos otimizados e automações inteligentes para agilizar o atendimento.', 'Sistemas sob medida e painéis organizados para decisões rápidas.'],
+      items: ['Um site rápido, com a cara do seu negócio, que passa confiança logo de cara.', 'Atendimentos mais ágeis e automações inteligentes para tirar o trabalho repetitivo das suas costas.', 'Sistemas sob medida e painéis fáceis de entender para você decidir com segurança.'],
     },
   ]
   return (
     <Section>
-      <SectionHeader marker="03. DIAGNÓSTICO" title="O que trava a operação hoje?" />
+      <SectionHeader marker="03. DIAGNÓSTICO" title="O que costuma travar o dia a dia de um negócio?" />
       <div className="grid gap-5 md:grid-cols-2">
         {columns.map(({ title, Icon, box, color, heading, items }, i) => (
           <div key={title} data-reveal={i ? 'right' : 'left'} style={delay(i * 2)} className={`border bg-surface p-6 sm:p-8 ${box}`}>
@@ -565,14 +568,14 @@ function Solutions() {
       </div>
       <h3 data-reveal="up" className="mb-8 mt-16 font-epic text-xl font-semibold">Do primeiro contato à entrega</h3>
       <ol className="grid gap-6 md:grid-cols-3">
-        {TIMELINE.map((step, i) => (
+        {TIMELINE.map(([step, detail], i) => (
           <li key={step} data-reveal="left" style={delay(i * 2)} className="relative flex items-center gap-5 md:block">
             {i < TIMELINE.length - 1 && <span className="absolute left-14 top-5 hidden w-[calc(100%-2.5rem)] border-t border-dashed border-brass/60 md:block" aria-hidden />}
             <span className="relative grid size-10 shrink-0 place-items-center">
               <span aria-hidden className="absolute inset-1 rotate-45 border border-gold bg-bg" />
               <span className="relative font-mono text-xs text-gold">0{i + 1}</span>
             </span>
-            <p className="text-ink md:mt-4">{step}</p>
+            <div className="md:mt-4"><p className="font-semibold text-ink">{step}</p><p className="mt-1 text-sm leading-relaxed">{detail}</p></div>
           </li>
         ))}
       </ol>
@@ -634,8 +637,8 @@ function Faq() {
 
       <div id="contato" data-reveal="zoom" className="card mt-20 px-5 py-12 text-center sm:px-10">
         <Corners />
-        <h2 className="mx-auto max-w-2xl font-epic text-2xl font-semibold leading-snug sm:text-3xl">Vamos tirar seu projeto do papel ou conversar sobre tecnologia?</h2>
-        <p className="mx-auto mt-4 max-w-2xl leading-relaxed">Seja para criar a presença digital do seu negócio com a Tonari ou para oportunidades em Engenharia de Dados, IA e Desenvolvimento.</p>
+        <h2 className="mx-auto max-w-2xl font-epic text-2xl font-semibold leading-snug sm:text-3xl">Bora tirar o seu projeto do papel — ou trocar uma ideia sobre tech?</h2>
+        <p className="mx-auto mt-4 max-w-2xl leading-relaxed">Seja para colocar o seu negócio no digital com a Tonari ou para conversar sobre oportunidades em Engenharia de Dados, IA e Desenvolvimento.</p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
           <a href={WHATSAPP_URL} {...external} className="btn-primary"><MessageCircle className="size-4" aria-hidden /> WhatsApp</a>
           <a href={CONFIG.linkedin} {...external} className="btn-gold"><Linkedin className="size-4" aria-hidden /> LinkedIn</a>
@@ -664,7 +667,7 @@ export default function App() {
         <Faq />
       </main>
       <footer className="border-t border-brass/30 py-8">
-        <p className="container-page text-center font-mono text-xs leading-relaxed">© 2026 Larissa Barbosa Pelissari • Tonari — Sempre ao seu lado. Limeira, SP.</p>
+        <p className="container-page text-center font-mono text-xs leading-relaxed">© 2026 Larissa Barbosa Pelissari • Tonari — Sempre ao seu lado · Limeira, SP.</p>
       </footer>
     </>
   )
